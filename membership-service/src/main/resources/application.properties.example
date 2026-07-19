@@ -1,0 +1,28 @@
+spring.application.name=membership-service
+server.port=8083
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/GymConnect?currentSchema=membership_schema
+spring.datasource.username=postgres
+spring.datasource.password=your-db-password-here
+
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.default_schema=membership_schema
+spring.jpa.open-in-view=false
+
+# Must be identical across auth-service, gym-service, and membership-service.
+jwt.secret=change-this-to-a-long-random-string-at-least-32-bytes
+jwt.expiration=86400000
+
+gym-service.base-url=http://localhost:8082
+
+# MTN MoMo (Mobile Money) Collections API — get these from your MTN MoMo
+# Developer sandbox account (see root .env / README "MTN MoMo integration").
+# Set them as real environment variables before starting this service —
+# Spring Boot does not read .env files on its own.
+momo.subscription-key=${MOMO_SUBSCRIPTION_KEY}
+momo.api-user=${MOMO_API_USER}
+momo.api-key=${MOMO_API_KEY}
+momo.target-environment=${MOMO_TARGET_ENVIRONMENT:sandbox}
+momo.base-url=${MOMO_BASE_URL:https://sandbox.momodeveloper.mtn.com}
+momo.currency=${MOMO_CURRENCY:EUR}
